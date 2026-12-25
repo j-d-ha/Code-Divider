@@ -4,8 +4,6 @@
 
 ## [Unreleased]
 
-## [1.0.7] - 2026-12-25
-
 ### Changed
 
 - Updated the build dependencies and CI workflows.
@@ -41,8 +39,7 @@
 
 - Initial release.
 
-[Unreleased]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.7...HEAD
-[1.0.7]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.6...v1.0.7
+[Unreleased]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.5...HEAD
 [1.0.5]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.1...v1.0.4
 [1.0.1]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.0...v1.0.1
