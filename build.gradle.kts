@@ -3,6 +3,7 @@ import java.util.Properties
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
+import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 
 // load .env file if it exists
 File(".env").takeIf(File::exists)?.let { Properties().apply { load(FileReader(it)) } }
@@ -40,8 +41,11 @@ group = providers.gradleProperty("pluginGroup").get()
 
 version = providers.gradleProperty("pluginVersion").get()
 
-// Set the JVM language level used to build the project.
-kotlin { jvmToolchain(25) }
+kotlin {
+    jvmToolchain(25)
+    // The oldest supported IDE ships Kotlin 2.4.
+    compilerOptions { apiVersion = KotlinVersion.KOTLIN_2_4 }
+}
 
 // Configure project's dependencies
 repositories {
