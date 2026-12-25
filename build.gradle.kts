@@ -3,10 +3,29 @@ import java.util.Properties
 import org.jetbrains.changelog.Changelog
 import org.jetbrains.changelog.markdownToHTML
 import org.jetbrains.intellij.platform.gradle.TestFrameworkType
-import org.jetbrains.intellij.platform.gradle.models.ProductRelease.Channel
 
 // load .env file if it exists
 File(".env").takeIf(File::exists)?.let { Properties().apply { load(FileReader(it)) } }
+
+buildscript {
+    repositories { mavenCentral() }
+    dependencies {
+        constraints {
+            add("classpath", "com.fasterxml.jackson.core:jackson-core:2.21.7") {
+                because("Use a patched Jackson release for the IntelliJ Platform Gradle plugin")
+            }
+            add("classpath", "com.fasterxml.jackson.core:jackson-databind:2.21.7") {
+                because("Use a patched Jackson release for the IntelliJ Platform Gradle plugin")
+            }
+            add("classpath", "org.jsoup:jsoup:1.24.1") {
+                because("Fix parsing vulnerabilities in the IntelliJ Platform Gradle plugin's jsoup dependency")
+            }
+            add("classpath", "org.freemarker:freemarker:2.3.35") {
+                because("Use a patched FreeMarker release for Qodana")
+            }
+        }
+    }
+}
 
 plugins {
     id("java") // Java support
@@ -22,7 +41,7 @@ group = providers.gradleProperty("pluginGroup").get()
 version = providers.gradleProperty("pluginVersion").get()
 
 // Set the JVM language level used to build the project.
-kotlin { jvmToolchain(21) }
+kotlin { jvmToolchain(25) }
 
 // Configure project's dependencies
 repositories {
@@ -124,21 +143,7 @@ intellijPlatform {
     }
 
     pluginVerification {
-        ides {
-            val productReleases =
-                ProductReleasesValueSource { this.channels = listOf(Channel.RELEASE) }.get()
-
-            val reducedProductReleases =
-                if (productReleases.size > 2)
-                    listOf(productReleases.first(), productReleases.last())
-                else productReleases
-
-            reducedProductReleases.forEach { notation ->
-                val (type, version) = notation.split("-", limit = 2)
-                logger.info("Verifying plugin against $type $version")
-                create(type, version) { useInstaller = false }
-            }
-        }
+        ides { recommended() }
     }
 }
 

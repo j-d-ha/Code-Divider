@@ -4,6 +4,14 @@
 
 ## [Unreleased]
 
+## [1.0.7] - 2026-12-25
+
+### Changed
+
+- Updated the build dependencies and CI workflows.
+- Updated the IntelliJ IDEA compatibility target to 2026.3.2.
+- Set the minimum supported IDE build to 2026.2 for Java 25 compatibility.
+
 ## [1.0.5] - 2025-07-26
 
 ### Changed
@@ -33,7 +41,8 @@
 
 - Initial release.
 
-[Unreleased]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.5...HEAD
+[Unreleased]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.7...HEAD
+[1.0.7]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.6...v1.0.7
 [1.0.5]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.4...v1.0.5
 [1.0.4]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.1...v1.0.4
 [1.0.1]: https://github.com/j-d-ha/Code-Divider/compare/v1.0.0...v1.0.1
