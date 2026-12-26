@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the build dependencies and CI workflows.
+- Updated the IntelliJ IDEA compatibility target to 2026.3.2.
+- Set the minimum supported IDE build to 2026.2 for Java 25 compatibility.
+
 ## [1.0.5] - 2025-07-26
 
 ### Changed
